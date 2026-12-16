@@ -1,6 +1,6 @@
 # Site template
 
-Vite + React + Tailwind v4 + Supabase + Cloudflare. This delivery is **Parts 1–6**.
+Vite + React + Tailwind v4 + Supabase + Cloudflare. This delivery is **Parts 1–7**.
 
 ## Run it
 ```bash
@@ -56,11 +56,10 @@ It drops and recreates a database called `template_test`.
 ## Not built yet
 | Part | Contents |
 | --- | --- |
-| 7 | Module pages, data table, forms, guarded-write hook, roles and users |
 | 8 | Approvals, history, revert preview, policy editor |
 | 9 | Notifications UI, enquiry form, uploads |
 | 10 | Cloudflare Worker: R2, email (Resend/Brevo) |
 | 11 | M-Pesa STK Push and C2B |
 | 12 | Deploy guide and per-site checklist |
 
-Admin menu items for Parts 7–9 show a placeholder. Email stays `queued` until Part 10.
+Admin menu items for Parts 8–9 show a placeholder. Email stays `queued` until Part 10.

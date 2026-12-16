@@ -9,7 +9,17 @@ import Login from './pages/auth/Login.jsx'
 import AuthCallback from './pages/auth/AuthCallback.jsx'
 import Dashboard from './pages/admin/Dashboard.jsx'
 import ComingSoon from './pages/admin/ComingSoon.jsx'
+import ModulePage from './pages/admin/ModulePage.jsx'
+import Roles from './pages/admin/Roles.jsx'
+import Users from './pages/admin/Users.jsx'
+import { modules } from './config/modules.config.js'
 import { navItems } from './config/nav.config.js'
+
+const pages = {
+  roles: <Roles />,
+  users: <Users />,
+  ...Object.fromEntries(modules.map((m) => [m.key, <ModulePage key={m.key} module={m} />])),
+}
 
 export default function App() {
   return (
@@ -25,7 +35,7 @@ export default function App() {
         <Route index element={<Dashboard />} />
         {navItems.filter((i) => i.path).map((item) => (
           <Route key={item.path} path={item.path} element={
-            <ProtectedRoute permission={item.permission}><ComingSoon title={item.label} part={item.part} /></ProtectedRoute>
+            <ProtectedRoute permission={item.permission}>{pages[item.path] ?? <ComingSoon title={item.label} part={item.part} />}</ProtectedRoute>
           } />
         ))}
       </Route>
