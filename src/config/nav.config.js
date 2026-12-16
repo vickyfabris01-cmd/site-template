@@ -9,6 +9,8 @@ export const navItems = [
   { path: 'policies', label: 'Policies', permission: 'policies.read', part: 8 },
   { path: 'roles', label: 'Roles', permission: 'roles.read', part: 7 },
   { path: 'users', label: 'Users', permission: 'profiles.read', part: 7 },
+  { path: 'enquiries', label: 'Enquiries', permission: 'enquiries.read', part: 9 },
+  { path: 'files', label: 'Files', permission: 'files.read', part: 9 },
   { path: 'notifications', label: 'Notifications', permission: null, part: 9 },
   { path: 'settings', label: 'Settings', permission: null, part: 9 },
 ]

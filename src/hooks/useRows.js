@@ -5,7 +5,7 @@ export function useRows(table, order) {
   return useQuery({
     queryKey: ['rows', table],
     queryFn: async () => {
-      const { data, error } = await supabase.from(table).select('*').order(order).limit(500)
+      const { data, error } = await supabase.from(table).select('*').order(order, { ascending: !order.endsWith('_at') }).limit(500)
       if (error) throw error
       return data
     },

@@ -1,0 +1,16 @@
+name = "site-template-worker"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE_URL = "https://your-site.pages.dev"   # no trailing slash
+SUPABASE_URL = ""
+SUPABASE_ANON_KEY = ""
+EMAIL_FROM = ""
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "site-files"
+
+# Secrets: npx wrangler secret put SUPABASE_SERVICE_KEY / WEBHOOK_SECRET / RESEND_API_KEY (or BREVO_API_KEY)
+# Supabase: Database -> Webhooks -> on insert into notifications, POST <worker>/notify with header x-webhook-secret.

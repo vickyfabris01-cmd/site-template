@@ -11,11 +11,25 @@ import Dashboard from './pages/admin/Dashboard.jsx'
 import ComingSoon from './pages/admin/ComingSoon.jsx'
 import ModulePage from './pages/admin/ModulePage.jsx'
 import Roles from './pages/admin/Roles.jsx'
+import Approvals from './pages/admin/Approvals.jsx'
+import History from './pages/admin/History.jsx'
+import Policies from './pages/admin/Policies.jsx'
+import Files from './pages/admin/Files.jsx'
+import { Notifications, Settings } from './pages/admin/Inbox.jsx'
 import Users from './pages/admin/Users.jsx'
 import { modules } from './config/modules.config.js'
 import { navItems } from './config/nav.config.js'
 
 const pages = {
+  notifications: <Notifications />,
+  settings: <Settings />,
+  files: <Files />,
+  enquiries: <ModulePage module={{ table: 'enquiries', label: 'Enquiries', list: ['name', 'contact', 'message', 'status'], fields: [
+    { name: 'name', required: true }, { name: 'contact', required: true }, { name: 'message', type: 'textarea', required: true },
+    { name: 'status', options: ['new', 'read', 'closed'].map((v) => ({ value: v, label: v })) }] }} />,
+  approvals: <Approvals />,
+  history: <History />,
+  policies: <Policies />,
   roles: <Roles />,
   users: <Users />,
   ...Object.fromEntries(modules.map((m) => [m.key, <ModulePage key={m.key} module={m} />])),
