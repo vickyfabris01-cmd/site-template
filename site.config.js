@@ -1,7 +1,7 @@
 /** @type {import('./src/types').SiteConfig} */
 export default {
   name: 'Site Reusable Template',
-  tagline: 'Short line about the business or service. This is a reusable template for any business or service. You can edit this file to customize the site. The site is built with SvelteKit and TailwindCSS.',
+  tagline: 'Short line about the business or service. This is a reusable template for any business or service. You can edit this file to customize the site. The site is built with react/vite and TailwindCSS.',
   contact: { email: '', phone: '', whatsapp: '', address: '' },
   brand: {
     primary: '#2563eb',
