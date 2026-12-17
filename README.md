@@ -1,6 +1,6 @@
 # Site template
 
-Vite + React + Tailwind v4 + Supabase + Cloudflare. This delivery is **Parts 1–11**.
+Vite + React + Tailwind v4 + Supabase + Cloudflare. This delivery is **Parts 1–12**.
 
 ## Run it
 ```bash
@@ -47,15 +47,11 @@ New module: create the table (with a `uuid` `id`), run `select protect_table('yo
 - Deleting a record that others depend on is blocked. Delete the children in the same `submit_changes` call, children first.
 - Approvers must still hold the approver role, and the requester must still be allowed, when the votes are counted.
 - Ledger rows are never edited. A revert adds a mirror entry.
-- The enquiry form allows 100 messages an hour site-wide. A bot can use that up, so add a CAPTCHA (e.g. Turnstile) with the form in Part 9.
+- The enquiry form allows 100 messages an hour site-wide. A bot can use that up, so add a CAPTCHA (e.g. Turnstile) before heavy use.
 
 ## Database tests
 Needs a local PostgreSQL (not Supabase) and a superuser: `bash supabase/tests/run.sh`.
 It drops and recreates a database called `template_test`.
 
-## Not built yet
-| Part | Contents |
-| --- | --- |
-| 12 | Deploy guide and per-site checklist |
-
-Admin menu items for Parts 8–9 show a placeholder. Email stays `queued` until Part 10.
+## Deploying
+See [docs/DEPLOY.md](docs/DEPLOY.md), then work through [docs/CHECKLIST.md](docs/CHECKLIST.md) for each site.
