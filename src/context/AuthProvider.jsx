@@ -39,6 +39,21 @@ export function AuthProvider({ children }) {
     })
     if (error) throw error
   }, [])
+  const signInWithPassword = useCallback(async (email, password) => {
+    if (!supabase) throw new Error('Supabase is not configured. Add your keys to .env.')
+    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) throw error
+  }, [])
+  const signUp = useCallback(async (email, password) => {
+    if (!supabase) throw new Error('Supabase is not configured. Add your keys to .env.')
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+    })
+    if (error) throw error
+    return data
+  }, [])
   const signOut = useCallback(() => supabase?.auth.signOut(), [])
 
   const value = {
@@ -49,6 +64,8 @@ export function AuthProvider({ children }) {
     error: account.error,
     retry: account.refetch,
     signIn,
+    signInWithPassword,
+    signUp,
     signOut,
   }
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

@@ -13,8 +13,8 @@ The public pages work without keys. Sign-in needs them.
 ## Set up a new Supabase project
 1. In the SQL editor run, in order: `supabase/01` … `09` (run each once).
 2. Run `supabase/seeds/default.sql`, then `club.sql` or `business.sql` if you want a preset.
-3. Authentication → Providers: enable Google.
-4. Authentication → URL configuration: add `http://localhost:5173/auth/callback` and your live `/auth/callback`.
+3. Authentication → Providers: enable Email (for email/password) and Google (optional).
+4. Authentication → URL configuration: add `http://localhost:5173/auth/callback` and your live `/auth/callback` to the redirect URLs.
 5. Sign in to the site once, then in the SQL editor: `select bootstrap_owner('you@example.com');`
 6. Optional, needs the pg_cron extension:
    ```sql
