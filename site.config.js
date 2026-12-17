@@ -19,7 +19,7 @@ export default {
   features: {
     enquiries: true,
     files: true,
-    payments: { mpesa: false }, // switched on per site; the module arrives in Part 11
+    payments: { mpesa: false }, // switched on per site; also run supabase/10_payments_mpesa.sql
     notifications: { inApp: true, email: true },
   },
 }

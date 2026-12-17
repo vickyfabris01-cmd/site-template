@@ -14,3 +14,6 @@ bucket_name = "site-files"
 
 # Secrets: npx wrangler secret put SUPABASE_SERVICE_KEY / WEBHOOK_SECRET / RESEND_API_KEY (or BREVO_API_KEY)
 # Supabase: Database -> Webhooks -> on insert into notifications, POST <worker>/notify with header x-webhook-secret.
+
+# M-Pesa (optional). Secrets: MPESA_CONSUMER_KEY, MPESA_CONSUMER_SECRET, MPESA_PASSKEY, MPESA_CALLBACK_TOKEN (long random).
+# Add to [vars] above: MPESA_ENV ("sandbox" or "production"), MPESA_SHORTCODE, MPESA_TYPE ("paybill" or "till"), MPESA_TILL.

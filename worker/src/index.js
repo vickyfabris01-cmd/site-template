@@ -1,3 +1,5 @@
+import { mpesa } from './mpesa.js'
+
 const MAX = 10 * 1024 * 1024
 
 export default {
@@ -63,6 +65,7 @@ export default {
       await db(`notifications?id=eq.${n.id}`, { method: 'PATCH', body: JSON.stringify(result) })
       return reply('ok')
     }
+    if (pathname.startsWith('/pay/')) return mpesa(req, env, pathname, { db, allowed, reply })
     return reply('Not found', 404)
   },
 }

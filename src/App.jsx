@@ -16,11 +16,13 @@ import History from './pages/admin/History.jsx'
 import Policies from './pages/admin/Policies.jsx'
 import Files from './pages/admin/Files.jsx'
 import { Notifications, Settings } from './pages/admin/Inbox.jsx'
+import Payments from './pages/admin/Payments.jsx'
 import Users from './pages/admin/Users.jsx'
 import { modules } from './config/modules.config.js'
 import { navItems } from './config/nav.config.js'
 
 const pages = {
+  payments: <Payments />,
   notifications: <Notifications />,
   settings: <Settings />,
   files: <Files />,
